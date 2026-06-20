@@ -11,14 +11,18 @@ set(SOURCES
 
 add_library(Tachyon STATIC ${SOURCES})
 
+target_include_directories(Tachyon PUBLIC 
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+)
+
 find_package(TBB CONFIG REQUIRED)
-find_package(GTest CONFIG REQUIRED)
 
-target_link_libraries(Tachyon PRIVATE
-    GTest::gtest 
-    GTest::gtest_main 
-    GTest::gmock 
-    GTest::gmock_main
-
+target_link_libraries(Tachyon PUBLIC
     TBB::tbb
 )
+
+enable_testing()
+
+if(NOT CMAKE_BUILD_TYPE STREQUAL "Release")
+    add_subdirectory(test)
+endif()
