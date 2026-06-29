@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(SOURCES
-    src/scheduler.cpp
+    src/Tachyon.cpp
 )
 
 add_library(Tachyon STATIC ${SOURCES})
@@ -15,11 +15,11 @@ target_include_directories(Tachyon PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )
 
-find_package(TBB CONFIG REQUIRED)
+# find_package(TBB CONFIG REQUIRED)
 
-target_link_libraries(Tachyon PUBLIC
-    TBB::tbb
-)
+# target_link_libraries(Tachyon PUBLIC
+#     TBB::tbb
+# )
 
 enable_testing()
 
